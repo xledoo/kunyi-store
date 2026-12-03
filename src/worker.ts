@@ -21,6 +21,11 @@ const fetchHandler = (
 
 const handler = {
   async fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext): Promise<Response> {
+    const url = new URL(request.url)
+    if (url.hostname === 'www.okunyi.com') {
+      url.hostname = 'okunyi.com'
+      return Response.redirect(url.toString(), 301)
+    }
     await assertEnvOnce()
     const response = await fetchHandler(request, env, ctx)
     return withSecurityHeaders(response)

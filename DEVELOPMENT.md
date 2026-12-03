@@ -2,8 +2,8 @@
 
 > 定位：一个商店，不是“指标站”。主要接支付功能，卖会员、课程、报告、工具等付费功能；指标只是会员权益的一部分，不是单独售卖的产品，更不是“投资信号”——指标只是在某些情况下邮件提醒、某个指标达到了某个值而已，文案只陈述数值与阈值，不给买卖建议。
 >
-> 线上地址：https://kunyi.us.ci（已部署 FlareStarter 默认页，仅为脚手架）
-> 本地目录：`kunyi-shop/`（FlareStarter 克隆，TanStack Start + Cloudflare Workers + D1 + KV + Drizzle + better-auth）
+> 线上地址：https://okunyi.com（2026-12-04 重建后的 FlareStarter 脚手架页；旧域 https://kunyi.us.ci 仍指向同一 Worker）
+> 本地目录：`kunyi-store/`（FlareStarter 克隆，TanStack Start + Cloudflare Workers + D1 + KV + Drizzle + better-auth）
 
 ---
 
@@ -74,7 +74,7 @@
 - 验收：首页不再出现 FlareStarter 字样，中英文切换正常。
 
 ### 第 7 步：上线前收尾（再卖之前必须完成）
-- 域名：`kunyi.us.ci` 是 DNSHE 免费子域名，Waffo 审核有被拒风险，且 1 年到期需续期；正式收款前换成自己注册的 `.com`（Cloudflare Registrar 约 $11.17/年），再提交审核。
+- 域名：正式域 `okunyi.com`（`www.okunyi.com` 301 到 apex；`kunyi.us.ci` 仍指向同一 Worker，可当备用）。Waffo 审核用 `.com`。
 - R2：账号还没开通，头像上传暂时不可用；要在 Dashboard 开通 R2 后，把 `wrangler.jsonc` 里注释掉的 R2 绑定加回来再部署。
 - Token：当前 Cloudflare API Token 2026-12-11 到期，过期前换新的。
 - 法律：上线卖之前做律师审核（香港 + 内地证券法方向）；页面挂“不构成投资建议”，不承诺收益，不做个性化建议。
@@ -90,15 +90,15 @@ pnpm dev                          # http://localhost:3000
 pnpm db:migrate:local             # 本地 D1 迁移
 ```
 
-部署（不要直接 `wrangler deploy --env production`，会用到占位 ID）：
+部署（PowerShell；不要直接 `wrangler deploy --env production`，会用到占位 ID）：
 
 ```powershell
-$env:CLOUDFLARE_API_TOKEN="你的 Token"
-$env:CLOUDFLARE_ACCOUNT_ID="72b9d7e9b6ebbf28cc26cd1de5523824"
-pnpm deploy:prod
+$env:CLOUDFLARE_ENV = "production"
+pnpm build
+pnpm exec wrangler deploy
 ```
 
-线上已有资源：D1 `flarestarter-db-prod`、KV `kunyi-cache`、Worker `kunyi-indicator-prod`，都在 `wrangler.jsonc` 里配好了。
+线上资源（2026-12-04 重建，详见 `LOCAL_DEV.md`）：Worker `kunyi-shop`、D1 `flarestarter-db-prod`、KV `CACHE`。R2 仍未开通。
 
 ---
 
