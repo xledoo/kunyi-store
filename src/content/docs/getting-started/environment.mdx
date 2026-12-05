@@ -44,7 +44,7 @@ description: 了解 FlareStarter 需要配置哪些环境变量以及它们的�
 />
 
 ## 支付 (Stripe)
-用于计费和订阅。
+用于模板自带的 Pro 计费。卖自己的服务时这条链路保持休眠，收款在 Waffo Pancake。
 <TypeTable
   type={{
     STRIPE_SECRET_KEY: {
@@ -57,6 +57,25 @@ description: 了解 FlareStarter 需要配置哪些环境变量以及它们的�
     },
     VITE_STRIPE_PUBLISHABLE_KEY: {
       description: '暴露给客户端的 Stripe Publishable Key',
+      type: 'string',
+    },
+  }}
+/>
+
+## 服务目录 (Waffo Pancake)
+买家在 Pancake 付款。本站只验签 webhook，再按商品元数据 `serviceSlug` 开通服务。三个变量都留空时，目录页面仍可访问，webhook 返回 503，不会写入权益。
+<TypeTable
+  type={{
+    WAFFO_STORE_ID: {
+      description: 'Pancake 门店 ID（STO_…）。必须与 WAFFO_WEBHOOK_ENVIRONMENT 成对配置。',
+      type: 'string',
+    },
+    WAFFO_WEBHOOK_ENVIRONMENT: {
+      description: 'test 或 prod。决定用 SDK 内置的哪一把验签公钥，并拒绝另一个环境的事件。',
+      type: 'string',
+    },
+    WAFFO_WEBHOOK_PUBLIC_KEY: {
+      description: '可选。只在本地 pancake listen 转发时填当前会话的 PEM。正式端点留空，使用 SDK 内置公钥。不要填私钥。',
       type: 'string',
     },
   }}

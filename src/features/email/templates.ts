@@ -1,7 +1,7 @@
 import { dictionaries, type Locale } from '@/features/i18n/locale'
 
 interface RenderInput {
-  template: 'verify-email' | 'reset-password' | 'pro-activated'
+  template: 'verify-email' | 'reset-password' | 'pro-activated' | 'catalog-activated'
   locale: Locale
   data: { url: string }
 }
@@ -15,6 +15,7 @@ export async function renderEmail(input: RenderInput): Promise<{ subject: string
   const k =
     input.template === 'verify-email' ? dict.email.verify
     : input.template === 'reset-password' ? dict.email.reset
+    : input.template === 'catalog-activated' ? dict.email.catalogActivated
     : dict.email.proActivated
   const url = input.data.url
   const html = `<!doctype html><html><body style="font-family:sans-serif;background:#f6f6f6">

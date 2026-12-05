@@ -27,6 +27,8 @@ test('sitemap lists both locales of public pages with hreflang', () => {
   expect(xml).toContain(`<loc>${origin}/zh</loc>`)
   expect(xml).toContain(`<loc>${origin}/pricing</loc>`)
   expect(xml).toContain(`<loc>${origin}/zh/pricing</loc>`)
+  expect(xml).toContain(`<loc>${origin}/services</loc>`)
+  expect(xml).toContain(`<loc>${origin}/zh/services</loc>`)
   expect(xml).toContain(`<loc>${origin}/waitlist</loc>`)
   expect(xml).toContain(`<loc>${origin}/zh/waitlist</loc>`)
   expect(xml).toContain('hreflang="en"')

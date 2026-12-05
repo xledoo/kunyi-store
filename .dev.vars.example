@@ -35,3 +35,12 @@ TURNSTILE_SECRET_KEY=
 CF_ANALYTICS_TOKEN=
 # Sentry server-side error reporting. Blank = off. DSN is in the Sentry project settings.
 SENTRY_DSN=
+# Waffo Pancake — buyers pay on Pancake. This site only verifies webhooks and activates services.
+# Leave all three blank to keep the catalog up and refuse webhook grants (HTTP 503).
+# Set both WAFFO_STORE_ID and WAFFO_WEBHOOK_ENVIRONMENT ("test" or "prod"), or neither.
+# WAFFO_WEBHOOK_PUBLIC_KEY is optional: only for `pancake listen` local forwarding (the session PEM).
+# Registered endpoints use the SDK's built-in test/prod public keys. Do not put a private key here.
+# Merchant API keys (WAFFO_MERCHANT_ID / WAFFO_PRIVATE_KEY) are not read: this site does not create checkout sessions.
+WAFFO_STORE_ID=
+WAFFO_WEBHOOK_ENVIRONMENT=
+WAFFO_WEBHOOK_PUBLIC_KEY=

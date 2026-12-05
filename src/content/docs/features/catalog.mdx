@@ -1,0 +1,30 @@
+---
+title: 服务目录
+description: 在 Waffo Pancake 收款，由本站按 webhook 开通多项服务。
+---
+
+付款在 Waffo Pancake 完成。本站不创建收银台，也不使用模板里休眠的 Stripe Free/Pro。
+
+## 登记一项服务
+
+1. 在 Pancake 上架一次性商品，把 `productMetadata.serviceSlug` 设成稳定的短横线 slug。
+2. 在 `src/features/catalog/catalog.ts` 的 `catalogServices` 追加同一 slug，以及该商品的 https 结账地址。
+3. 在 `en.ts` 和 `zh.ts` 的 `catalog.items.<slug>.name` 写上展示名。
+
+`productName` 只出现在管理后台，不能用来开通。
+
+## Webhook
+
+端点是 `POST /api/webhooks/waffo`。处理 `order.completed`（开通）和 `refund.succeeded`（整笔撤销）。订阅事件验签后直接忽略。
+
+验签使用 `@waffo/pancake-ts` 的 `verifyWebhook`，读原始 body。幂等键是 `(mode, eventType, eventId)`。
+
+买家邮箱对上已有账号时立刻开通；否则记为待领取，注册或登录后再挂到账号上。对不上目录的付款记为 `unmatched`，并返回 200，避免 Pancake 无限重试。
+
+环境变量见 [环境变量](/docs/getting-started/environment)。本地转发：
+
+```sh
+npx @waffo/pancake-cli listen --store-id STO_xxx --forward-to http://localhost:3000/api/webhooks/waffo
+```
+
+把 CLI 会话给出的公钥填进 `WAFFO_WEBHOOK_PUBLIC_KEY`。不要把商户私钥写进仓库或聊天。

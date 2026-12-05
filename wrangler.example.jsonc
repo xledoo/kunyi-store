@@ -97,7 +97,10 @@
 		"TURNSTILE_SECRET_KEY": "",
 		"CF_ANALYTICS_TOKEN": "",
 		"SENTRY_DSN": "",
-		"RESEND_AUDIENCE_ID": ""
+		"RESEND_AUDIENCE_ID": "",
+		"WAFFO_STORE_ID": "",
+		"WAFFO_WEBHOOK_ENVIRONMENT": "",
+		"WAFFO_WEBHOOK_PUBLIC_KEY": ""
 	},
 	/**
 	 * Static Assets

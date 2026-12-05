@@ -26,6 +26,9 @@ interface __BaseEnv_Env {
 	CF_ANALYTICS_TOKEN?: "";
 	SENTRY_DSN?: "";
 	RESEND_AUDIENCE_ID?: "";
+	WAFFO_STORE_ID: string;
+	WAFFO_WEBHOOK_ENVIRONMENT: string;
+	WAFFO_WEBHOOK_PUBLIC_KEY: string;
 }
 declare namespace Cloudflare {
 	interface GlobalProps {
@@ -51,6 +54,9 @@ declare namespace Cloudflare {
 		STRIPE_PRICE_PRO_YEARLY: string;
 		STRIPE_PRICE_PRO_LIFETIME: string;
 		ADMIN_EMAILS: string;
+		WAFFO_STORE_ID: string;
+		WAFFO_WEBHOOK_ENVIRONMENT: string;
+		WAFFO_WEBHOOK_PUBLIC_KEY: string;
 	}
 	interface ProductionEnv {
 		CACHE: KVNamespace;
@@ -72,6 +78,9 @@ declare namespace Cloudflare {
 		STRIPE_PRICE_PRO_YEARLY: string;
 		STRIPE_PRICE_PRO_LIFETIME: string;
 		ADMIN_EMAILS: string;
+		WAFFO_STORE_ID: string;
+		WAFFO_WEBHOOK_ENVIRONMENT: string;
+		WAFFO_WEBHOOK_PUBLIC_KEY: string;
 	}
 	interface Env extends __BaseEnv_Env {}
 }
@@ -80,7 +89,7 @@ type StringifyValues<EnvType extends Record<string, unknown>> = {
 	[Binding in keyof EnvType]: EnvType[Binding] extends string ? EnvType[Binding] : string;
 };
 declare namespace NodeJS {
-	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "BETTER_AUTH_SECRET" | "BETTER_AUTH_URL" | "RESEND_API_KEY" | "EMAIL_FROM" | "GOOGLE_CLIENT_ID" | "GOOGLE_CLIENT_SECRET" | "GITHUB_CLIENT_ID" | "GITHUB_CLIENT_SECRET" | "LINUXDO_CLIENT_ID" | "LINUXDO_CLIENT_SECRET" | "STRIPE_SECRET_KEY" | "STRIPE_WEBHOOK_SECRET" | "STRIPE_PRICE_PRO_MONTHLY" | "STRIPE_PRICE_PRO_YEARLY" | "STRIPE_PRICE_PRO_LIFETIME" | "ADMIN_EMAILS" | "TURNSTILE_SITE_KEY" | "TURNSTILE_SECRET_KEY" | "CF_ANALYTICS_TOKEN" | "SENTRY_DSN" | "RESEND_AUDIENCE_ID">> {}
+	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "BETTER_AUTH_SECRET" | "BETTER_AUTH_URL" | "RESEND_API_KEY" | "EMAIL_FROM" | "GOOGLE_CLIENT_ID" | "GOOGLE_CLIENT_SECRET" | "GITHUB_CLIENT_ID" | "GITHUB_CLIENT_SECRET" | "LINUXDO_CLIENT_ID" | "LINUXDO_CLIENT_SECRET" | "STRIPE_SECRET_KEY" | "STRIPE_WEBHOOK_SECRET" | "STRIPE_PRICE_PRO_MONTHLY" | "STRIPE_PRICE_PRO_YEARLY" | "STRIPE_PRICE_PRO_LIFETIME" | "ADMIN_EMAILS" | "TURNSTILE_SITE_KEY" | "TURNSTILE_SECRET_KEY" | "CF_ANALYTICS_TOKEN" | "SENTRY_DSN" | "RESEND_AUDIENCE_ID" | "WAFFO_STORE_ID" | "WAFFO_WEBHOOK_ENVIRONMENT" | "WAFFO_WEBHOOK_PUBLIC_KEY">> {}
 }
 
 // Begin runtime types
