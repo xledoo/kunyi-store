@@ -17,6 +17,7 @@ export interface CatalogPurchaseRow {
   status: string
   mode: string
   productName: string | null
+  eventId: string | null
   amount: string | null
   currency: string | null
   createdAt: Date
@@ -60,6 +61,7 @@ async function insertPurchase(
       mode: event.mode,
       productName: event.productName,
       paymentId: event.paymentId,
+      eventId: event.eventId,
       amount: event.amount,
       currency: event.currency,
       createdAt: new Date(now),
@@ -90,7 +92,11 @@ export async function applyCatalogEvent(
       return null
     }
     if (row.status === 'revoked') return null
-    await db.update(catalogPurchase).set({ status: 'revoked', updatedAt: new Date(now) }).where(eq(catalogPurchase.orderId, row.orderId))
+    await db.update(catalogPurchase).set({
+      status: 'revoked',
+      eventId: event.eventId,
+      updatedAt: new Date(now),
+    }).where(eq(catalogPurchase.orderId, row.orderId))
     return {
       kind: 'revoked',
       userId: row.userId,
@@ -253,6 +259,7 @@ export async function listPurchases(
       status: row.status,
       mode: row.mode,
       productName: row.productName,
+      eventId: row.eventId,
       amount: row.amount,
       currency: row.currency,
       createdAt: row.createdAt,

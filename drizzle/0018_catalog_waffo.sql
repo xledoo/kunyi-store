@@ -7,6 +7,7 @@ CREATE TABLE `catalog_purchase` (
 	`mode` text NOT NULL,
 	`product_name` text,
 	`payment_id` text,
+	`event_id` text,
 	`amount` text,
 	`currency` text,
 	`created_at` integer NOT NULL,

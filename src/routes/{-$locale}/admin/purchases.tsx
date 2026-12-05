@@ -61,7 +61,7 @@ function Row({ row, onSaved }: { row: CatalogPurchaseRow; onSaved: () => void })
           <p className="mb-0 mt-1.5 font-mono text-xs text-fg-3">
             {row.buyerEmail} · {row.serviceSlug || '—'} · {row.amount ? `${row.amount} ${row.currency ?? ''}` : '—'} · {fmtDateTime(row.createdAt)}
           </p>
-          <p className="mb-0 mt-1 font-mono text-xs text-fg-3">{row.orderId}</p>
+          <p className="mb-0 mt-1 font-mono text-xs text-fg-3">{row.orderId}{row.eventId ? ` · ${row.eventId}` : ''}</p>
         </div>
         <div className="flex gap-2">
           {row.status === 'unclaimed' && (

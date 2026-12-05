@@ -23,6 +23,7 @@ export async function applyCatalogSchema(d1: D1Database): Promise<void> {
       "mode" TEXT NOT NULL,
       "product_name" TEXT,
       "payment_id" TEXT,
+      "event_id" TEXT,
       "amount" TEXT,
       "currency" TEXT,
       "created_at" INTEGER NOT NULL,

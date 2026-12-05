@@ -16,6 +16,7 @@ export const catalogPurchase = sqliteTable('catalog_purchase', {
   mode: text('mode').notNull(),
   productName: text('product_name'),
   paymentId: text('payment_id'),
+  eventId: text('event_id'),
   amount: text('amount'),
   currency: text('currency'),
   createdAt: integer('created_at', { mode: 'timestamp_ms' }).notNull(),
