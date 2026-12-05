@@ -77,3 +77,18 @@ test('Stripe fully configured is clean', () => {
   })
   expect(r).toEqual({ errors: [], warnings: [] })
 })
+
+test('Waffo webhook env is optional, but a half pair or a bad environment is an error', () => {
+  expect(validateEnv(ok).errors).toEqual([])
+  expect(validateEnv({ ...ok, WAFFO_STORE_ID: 'STO_1' }).errors).toEqual([
+    expect.stringContaining('WAFFO_STORE_ID'),
+  ])
+  expect(validateEnv({ ...ok, WAFFO_STORE_ID: 'STO_1', WAFFO_WEBHOOK_ENVIRONMENT: 'staging' }).errors).toEqual([
+    expect.stringContaining('test'),
+  ])
+  expect(validateEnv({
+    ...ok,
+    WAFFO_STORE_ID: 'STO_1',
+    WAFFO_WEBHOOK_ENVIRONMENT: 'test',
+  }).errors).toEqual([])
+})

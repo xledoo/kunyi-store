@@ -2,6 +2,7 @@ import { and, isNotNull, lt } from 'drizzle-orm'
 import type { DB } from '@/db/client'
 import { session, verification, rateLimit } from '@/features/auth/auth.schema'
 import { processedWebhookEvents } from '@/features/billing/billing.schema'
+import { waffoWebhookEvents } from '@/features/catalog/catalog.schema'
 
 /**
  * How long a better-auth `rateLimit` row stays useful. The limiter treats a row
@@ -20,6 +21,7 @@ export interface CleanupResult {
   verifications: number
   rateLimits: number
   webhookEvents: number
+  waffoWebhookEvents: number
 }
 
 /**
@@ -38,6 +40,16 @@ export async function runCleanup(db: DB, now: number): Promise<CleanupResult> {
     .delete(processedWebhookEvents)
     .where(lt(processedWebhookEvents.processedAt, new Date(now - WEBHOOK_EVENT_RETENTION_MS)))
     .returning({ id: processedWebhookEvents.eventId })
+  const waffoEvents = await db
+    .delete(waffoWebhookEvents)
+    .where(lt(waffoWebhookEvents.processedAt, new Date(now - WEBHOOK_EVENT_RETENTION_MS)))
+    .returning({ id: waffoWebhookEvents.eventId })
 
-  return { sessions: sessions.length, verifications: verifications.length, rateLimits: rateLimits.length, webhookEvents: webhookEvents.length }
+  return {
+    sessions: sessions.length,
+    verifications: verifications.length,
+    rateLimits: rateLimits.length,
+    webhookEvents: webhookEvents.length,
+    waffoWebhookEvents: waffoEvents.length,
+  }
 }

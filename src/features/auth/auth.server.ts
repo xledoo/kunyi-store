@@ -90,6 +90,8 @@ export function createAuth(authEnv: AuthEnv, db: DB) {
         // 映射一丢，Stripe 侧的活订阅将永远扣费且无法对账。抛错会中止删除（宁可删不掉）。
         beforeDelete: async (user) => {
           const { env } = await import('@/lib/env')
+          const { releasePurchasesForUser } = await import('@/features/catalog/catalog.server')
+          await releasePurchasesForUser(db, user.id, Date.now())
           if (!env.STRIPE_SECRET_KEY) return // 未接 Stripe → 无订阅可取消
           const { createStripeProvider } = await import('@/features/billing/stripe')
           const { cancelSubscriptionsForUser } = await import('@/features/billing/billing.server')
@@ -107,6 +109,26 @@ export function createAuth(authEnv: AuthEnv, db: DB) {
               role: isAdminEmail(user.email, authEnv.ADMIN_EMAILS) ? 'admin' : 'user',
             },
           }),
+          after: async (user) => {
+            try {
+              const { claimPurchasesForUser } = await import('@/features/catalog/catalog.server')
+              await claimPurchasesForUser(db, { id: user.id, email: user.email }, Date.now())
+            } catch (err) {
+              console.error('[catalog] claim on sign-up failed', err)
+            }
+          },
+        },
+      },
+      session: {
+        create: {
+          after: async (session) => {
+            try {
+              const { claimPurchasesForUserId } = await import('@/features/catalog/catalog.server')
+              await claimPurchasesForUserId(db, session.userId, Date.now())
+            } catch (err) {
+              console.error('[catalog] claim on sign-in failed', err)
+            }
+          },
         },
       },
     },

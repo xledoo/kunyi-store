@@ -58,8 +58,8 @@ export function Hero({ loggedIn }: { loggedIn: boolean }) {
               {t('marketing.heroCtaPrimary')} <ArrowRight size={18} />
             </Link>
           ) : (
-            <Link to="/{-$locale}/register" className={buttonVariants({ size: 'lg' })}>
-              {t('marketing.heroCtaPrimary')} <ArrowRight size={18} />
+            <Link to="/{-$locale}/services" className={buttonVariants({ size: 'lg' })}>
+              {t('marketing.heroCtaServices')} <ArrowRight size={18} />
             </Link>
           )}
           <a

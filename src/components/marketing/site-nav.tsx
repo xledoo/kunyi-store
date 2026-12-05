@@ -19,8 +19,8 @@ export function SiteNav({ theme, loggedIn }: { theme: 'light' | 'dark'; loggedIn
       <Link to="/{-$locale}" hash="features" className="rounded-md px-2 py-3 text-sm font-medium text-fg-2 transition-colors hover:bg-bg-alt hover:text-foreground md:py-2">
         {t('marketing.navFeatures')}
       </Link>
-      <Link to="/{-$locale}/pricing" className="rounded-md px-2 py-3 text-sm font-medium text-fg-2 transition-colors hover:bg-bg-alt hover:text-foreground md:py-2">
-        {t('marketing.navPricing')}
+      <Link to="/{-$locale}/services" className="rounded-md px-2 py-3 text-sm font-medium text-fg-2 transition-colors hover:bg-bg-alt hover:text-foreground md:py-2">
+        {t('marketing.navServices')}
       </Link>
       <Link to="/{-$locale}/changelog" className="rounded-md px-2 py-3 text-sm font-medium text-fg-2 transition-colors hover:bg-bg-alt hover:text-foreground md:py-2">
         {t('marketing.navChangelog')}

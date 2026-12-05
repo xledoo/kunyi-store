@@ -27,7 +27,7 @@ export function Footer({ theme }: { theme: 'light' | 'dark' }) {
         {/* Product */}
         <FooterCol title={t('marketing.footerProduct')}>
           <Link className="foot-link" to="/{-$locale}" hash="features">{t('marketing.navFeatures')}</Link>
-          <Link className="foot-link" to="/{-$locale}/pricing">{t('marketing.footerPricing')}</Link>
+          <Link className="foot-link" to="/{-$locale}/services">{t('marketing.footerServices')}</Link>
           <Link className="foot-link" to="/{-$locale}/waitlist">{t('marketing.footerWaitlist')}</Link>
           <Link className="foot-link" to="/{-$locale}/changelog">{t('marketing.footerChangelog')}</Link>
           <Link className="foot-link" to="/{-$locale}/sponsor">{t('sponsor.footerSponsor')}</Link>

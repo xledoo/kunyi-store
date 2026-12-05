@@ -46,6 +46,11 @@ const envSchema = z
     TURNSTILE_SECRET_KEY: optional,
     CF_ANALYTICS_TOKEN: optional,
     SENTRY_DSN: optional,
+    // Waffo Pancake webhook receiver. Payment stays on Pancake.
+    // Both store id and environment, or neither. Public key is optional (local listen PEM).
+    WAFFO_STORE_ID: optional,
+    WAFFO_WEBHOOK_ENVIRONMENT: optional,
+    WAFFO_WEBHOOK_PUBLIC_KEY: optional,
   })
   .superRefine((env, ctx) => {
     // OAuth: half a pair is always a misconfiguration.
@@ -65,6 +70,30 @@ const envSchema = z
         code: 'custom',
         path: ['STRIPE_WEBHOOK_SECRET'],
         message: 'STRIPE_WEBHOOK_SECRET is required when STRIPE_SECRET_KEY is set',
+      })
+    }
+
+    const waffoStore = !!env.WAFFO_STORE_ID
+    const waffoEnv = !!env.WAFFO_WEBHOOK_ENVIRONMENT
+    if (waffoStore !== waffoEnv) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['WAFFO_STORE_ID'],
+        message: 'Waffo webhook: set both WAFFO_STORE_ID and WAFFO_WEBHOOK_ENVIRONMENT, or neither',
+      })
+    }
+    if (waffoEnv && env.WAFFO_WEBHOOK_ENVIRONMENT !== 'test' && env.WAFFO_WEBHOOK_ENVIRONMENT !== 'prod') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['WAFFO_WEBHOOK_ENVIRONMENT'],
+        message: 'WAFFO_WEBHOOK_ENVIRONMENT must be "test" or "prod"',
+      })
+    }
+    if (env.WAFFO_WEBHOOK_PUBLIC_KEY && (!waffoStore || !waffoEnv)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['WAFFO_WEBHOOK_PUBLIC_KEY'],
+        message: 'WAFFO_WEBHOOK_PUBLIC_KEY requires WAFFO_STORE_ID and WAFFO_WEBHOOK_ENVIRONMENT',
       })
     }
   })

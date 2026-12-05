@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, getRouteApi } from '@tanstack/react-router'
-import { Home, Sparkles, Settings, Gauge, Users, Menu, ClipboardList, PanelLeftClose, PanelLeftOpen, Heart, MessageSquare } from 'lucide-react'
+import { Home, Sparkles, Settings, Gauge, Users, Menu, ClipboardList, PanelLeftClose, PanelLeftOpen, Heart, MessageSquare, Package, ShoppingBag } from 'lucide-react'
 import { Logo } from '@/components/brand/logo'
 import { Badge } from '@/components/ui/badge'
 import { ThemeToggle } from '@/features/theme/theme-toggle'
@@ -77,6 +77,10 @@ export function AppShell({
           <Home size={18} className="shrink-0" />
           {label(t('app.dashboard'))}
         </Link>
+        <Link to="/{-$locale}/app/services" activeProps={{}} className={item(active === 'services')} title={t('app.services')}>
+          <Package size={18} className="shrink-0" />
+          {label(t('app.services'))}
+        </Link>
         <Link to="/{-$locale}/app/pro" activeProps={{}} className={item(active === 'pro')} title={t('app.proDemo')}>
           <Sparkles size={18} className="shrink-0" />
           {label(t('app.proDemo'))}
@@ -113,6 +117,10 @@ export function AppShell({
             <Link to="/{-$locale}/admin/feedback" activeProps={{}} className={item(active === 'admin-feedback')} title={t('admin.feedbackAdmin')}>
               <MessageSquare size={18} className="shrink-0" />
               {label(t('admin.feedbackAdmin'))}
+            </Link>
+            <Link to="/{-$locale}/admin/purchases" activeProps={{}} className={item(active === 'admin-purchases')} title={t('admin.purchases')}>
+              <ShoppingBag size={18} className="shrink-0" />
+              {label(t('admin.purchases'))}
             </Link>
           </>
         )}
